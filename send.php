@@ -37,6 +37,12 @@ $name  = preg_replace('/[\r\n\t]+/', ' ', strip_tags($name));
 $phone = preg_replace('/[^\d+\-() ]/', '', $phone);
 $when  = (new DateTime('now', new DateTimeZone('Europe/Moscow')))->format('d.m.Y H:i');
 $text  = "Новая заявка с сайта thepm.ru\nИмя: $name\nТелефон: $phone\nВремя (МСК): $when\nСогласие на обработку ПД: да";
+// заказ подарочного сертификата (конструктор на сайте): текст собирает страница, здесь чистим и ограничиваем
+$gift = trim(strip_tags((string)($_POST['gift'] ?? '')));
+if ($gift !== '') {
+    $gift = mb_substr(preg_replace('/[^\S\n]+/u', ' ', $gift), 0, 900);
+    $text = "Заказ ПОДАРОЧНОГО СЕРТИФИКАТА с сайта thepm.ru\nИмя: $name\nТелефон: $phone\n$gift\nВремя (МСК): $when\nСогласие на обработку ПД: да";
+}
 // номер посетителя Яндекс Метрики (ClientID) — есть, только если посетитель принял аналитические cookies; нужен для отметки «пришла на процедуру»
 $cid = preg_replace('/\D+/', '', (string)($_POST['cid'] ?? ''));
 if ($cid !== '' && strlen($cid) <= 30) $text .= "\nНомер посетителя в Метрике: $cid";
@@ -57,7 +63,7 @@ $sent = false;
 
 // 1. Письмо. Отправитель — ящик НА ДОМЕНЕ (иначе mail.ru отклоняет письма, см. справку reg.ru про DMARC)
 if (!empty($cfg['mail_to']) && !empty($cfg['mail_from'])) {
-    $subject = '=?UTF-8?B?' . base64_encode('Заявка с сайта: ' . $name) . '?=';
+    $subject = '=?UTF-8?B?' . base64_encode(($gift !== '' ? 'Сертификат с сайта: ' : 'Заявка с сайта: ') . $name) . '?=';
     $headers = "From: =?UTF-8?B?" . base64_encode('Сайт thepm.ru') . "?= <{$cfg['mail_from']}>\r\n"
              . "MIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
     if (@mail($cfg['mail_to'], $subject, $text, $headers, '-f' . $cfg['mail_from'])) $sent = true;

@@ -31,6 +31,85 @@
 @font-face{font-family:"Playfair Display";src:url("fonts/playfair-italic.woff2") format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
 @font-face{font-family:"Jost";src:url("fonts/jost.ttf") format("truetype");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Great Vibes";src:url("fonts/greatvibes.woff2") format("woff2");font-weight:400;font-display:swap}
+
+/* подарочный сертификат (02.12) */
+.gift{background:var(--powder)}
+.gift .svc-head p{max-width:40ch}
+.gift-pros{list-style:none;margin:0 0 clamp(36px,5vw,64px);padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;border-top:1px solid var(--powder-2);padding-top:26px}
+.gift-pros li{font-size:14.5px;line-height:1.5;color:var(--ink)}
+.gift-pros b{display:block;font-family:var(--display);font-weight:400;font-size:13px;color:var(--marsala);letter-spacing:.1em;margin-bottom:6px}
+.gift-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.gift-prev{position:sticky;top:96px}
+.gift-prev small{display:block;text-align:center;margin-top:14px;font-size:12px;color:var(--stone)}
+.gcard{--bg:linear-gradient(170deg,#fdf8f6,#f8eeeb);--tx:#1d1716;--acc:var(--marsala);--pill:#f3e3de;--pilltx:var(--marsala);--mut:#4a3f3d;--ln:rgba(122,38,56,.45);
+  position:relative;overflow:hidden;aspect-ratio:3/4;width:100%;background:var(--bg);color:var(--tx);box-shadow:0 40px 60px -40px rgba(94,28,43,.45);display:flex;flex-direction:column;align-items:center;text-align:center;padding:5cqw 6cqw 3.6cqw;transition:background .4s}
+.gcw{container-type:inline-size;max-width:460px;margin:0 auto}
+.gcard.dark{--bg:linear-gradient(165deg,#43302a,#1e1411 75%);--tx:#f6ebe3;--acc:#d27b8c;--pill:#5e1c2b;--pilltx:#f6dcc6;--mut:#e4d3c8;--ln:rgba(233,205,182,.45)}
+.gcard>*{position:relative;z-index:1}
+.gc-dec{position:absolute!important;z-index:0!important;pointer-events:none;opacity:0;transition:opacity .4s}
+.gcard.ny .gc-dec{opacity:1}
+.gc-dec img{width:100%}
+.gc-dec.l,.gc-dec.d{display:none}.gcard:not(.dark) .gc-dec.l,.gcard.dark .gc-dec.d{display:block}
+.gc-fir{top:0;right:0;width:10cqw;-webkit-mask:radial-gradient(130% 100% at 100% 0,#000 60%,transparent 92%);mask:radial-gradient(130% 100% at 100% 0,#000 60%,transparent 92%)}
+.gc-gift{right:0;bottom:0;width:17cqw;-webkit-mask:radial-gradient(100% 100% at 100% 100%,#000 55%,transparent 85%);mask:radial-gradient(100% 100% at 100% 100%,#000 55%,transparent 85%)}
+.gc-firb{left:0;bottom:3cqw;width:12cqw;-webkit-mask:radial-gradient(110% 70% at 0 55%,#000 55%,transparent 90%);mask:radial-gradient(110% 70% at 0 55%,#000 55%,transparent 90%)}
+.gc-nm{font-family:var(--display);font-size:3.3cqw;letter-spacing:.32em;text-transform:uppercase;line-height:1.2}
+.gc-sb{font-size:1.75cqw;letter-spacing:.22em;text-transform:uppercase;color:var(--mut);margin-top:.8cqw}
+.gc-t1{font-family:var(--display);font-size:9.4cqw;line-height:1;text-transform:uppercase;margin-top:3cqw;letter-spacing:.02em}
+.gc-t2{font-family:var(--script);font-size:10.5cqw;color:var(--acc);line-height:.8;margin-top:-1.4cqw}
+.gc-mid{display:grid;grid-template-columns:40cqw 1fr;gap:4cqw;align-items:center;width:100%;margin-top:3cqw;text-align:center}
+.gc-ph{border-radius:20cqw 20cqw 0 0;overflow:hidden;aspect-ratio:370/314;border:1px solid var(--ln)}
+.gc-ph img{width:100%;height:100%;object-fit:cover}
+.gc-for{font-family:var(--display);font-style:italic;font-size:3.4cqw;padding-right:4cqw;line-height:1.2}
+.gc-hr{height:1px;background:var(--ln);margin:2.2cqw auto;width:70%}
+.gc-on{font-size:2cqw;letter-spacing:.24em;text-transform:uppercase;color:var(--mut)}
+.gc-pill{display:inline-block;margin-top:1.4cqw;background:var(--pill);color:var(--pilltx);border-radius:99cqw;padding:1.2cqw 4cqw;font-family:var(--display);font-style:italic;font-size:7.4cqw;line-height:1.1;white-space:nowrap}
+.gc-pill.svc{font-size:3.4cqw;font-style:normal;letter-spacing:.06em;text-transform:uppercase;white-space:normal;padding:2cqw 3.4cqw;line-height:1.25}
+.gc-to{font-family:var(--display);font-style:italic;font-size:6cqw;line-height:1.15;margin-top:3.6cqw;max-width:100%;overflow-wrap:anywhere}
+.gc-oc{color:var(--acc);font-size:3cqw;letter-spacing:.14em;margin-top:.6cqw;display:flex;align-items:center;gap:2.4cqw;width:100%}
+.gc-oc::before,.gc-oc::after{content:"";flex:1;height:1px;background:var(--ln)}
+.gc-ws{font-family:var(--display);font-style:italic;font-size:2.35cqw;line-height:1.4;margin-top:1.6cqw;max-width:78cqw;color:var(--mut);overflow-wrap:anywhere}
+.gc-zn{display:flex;gap:5cqw;margin-top:auto;padding-top:2cqw}
+.gc-zn span{display:flex;flex-direction:column;align-items:center;gap:1cqw;font-size:1.8cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);transition:opacity .3s}
+.gc-zn img{width:14.5cqw;aspect-ratio:1;border-radius:50%;object-fit:cover;border:1px solid var(--ln)}
+.gc-zn span.off{opacity:.3}
+.gc-vl{font-size:1.6cqw;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:1.4cqw;opacity:.8}
+.gc-ft{display:flex;justify-content:center;gap:3cqw;margin-top:2.6cqw;font-size:1.85cqw;color:var(--mut);white-space:nowrap}
+.gift-form{display:flex;flex-direction:column;gap:30px}
+.gift-form fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.gift-form legend{padding:0;margin-bottom:12px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone)}
+.gift-form legend i{font-style:normal;color:var(--marsala);margin-right:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 18px;border:1px solid var(--powder-2);border-radius:999px;background:#fff;font-size:14px;line-height:1.25;transition:background .25s,color .25s,border-color .25s}
+.chip input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip input:focus-visible+span{outline:1px solid var(--marsala);outline-offset:3px}
+.chip .sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.15);flex:none}
+.gift-form .fld input,.gift-form .fld textarea{background:transparent}
+.gift-form .fld textarea{width:100%;min-height:76px;border:0;border-bottom:1px solid var(--ink);font:inherit;font-size:16px;padding:10px 2px;color:var(--ink);resize:vertical;border-radius:0}
+.gift-form .fld em{display:block;font-style:normal;font-size:12px;color:var(--stone);margin-top:6px}
+.gift-form .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.gift-form [hidden]{display:none!important}
+.gift-form .btn{align-self:flex-start}
+.gift-form .note{font-size:13px;color:var(--stone)}
+.gift-ex{margin-top:clamp(56px,7vw,96px)}
+.gift-ex h3{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.4vw,30px)}
+.gift-ex p{color:var(--stone);margin-top:8px;font-size:14px}
+@media (max-width:1220px){.nav-gift{display:none!important}}
+.gexs{grid-template-columns:repeat(4,1fr)!important;gap:16px!important;margin-top:24px!important}
+@media (max-width:1000px){
+  .gift-grid{grid-template-columns:1fr}
+  .gift-prev{position:static}
+  .gift-pros{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .gift-pros{grid-template-columns:1fr;gap:14px}
+  .gift-form .two{grid-template-columns:1fr}
+  .gexs{grid-template-columns:1fr 1fr!important;gap:10px!important}
+  .gift-form .btn{align-self:stretch;justify-content:center}
+  .chip span{font-size:13.5px;padding:8px 14px}
+}
 </style>
 <style>
 /* Layout: модная контрастная подача — огромные заголовки капсом, арки (как зеркала в студии), пудровые плашки, рукописные подписи марсалой. Один светлый мир, тёмной темы нет намеренно. */
@@ -704,6 +783,7 @@ section:not(.hero){padding-block:clamp(44px,6vw,96px)}
       <li><a href="#steps"><span data-t="Этапы">Этапы</span></a></li>
       <li><a href="#about"><span data-t="О мастере">О&nbsp;мастере</span></a></li>
       <li><a href="#reviews"><span data-t="Отзывы">Отзывы</span></a></li>
+      <li class="nav-gift"><a href="#gift"><span data-t="Сертификат">Сертификат</span></a></li>
       <li><a href="#faq"><span data-t="Вопросы">Вопросы</span></a></li>
       <li><a href="#studio"><span data-t="Контакты">Контакты</span></a></li>
     </ul>
@@ -904,6 +984,77 @@ section:not(.hero){padding-block:clamp(44px,6vw,96px)}
     <div class="arrows"><button type="button" class="arr" data-dir="-1" aria-label="Предыдущие отзывы">←</button><button type="button" class="arr" data-dir="1" aria-label="Следующие отзывы">→</button></div></div>
   </div>
   <div class="revs" id="revs"><figure class="rev rshot"><button type="button" class="rimg" data-full="assets/68adfa7047.jpg" aria-label="Открыть отзыв Анастасия целиком"><img src="assets/68adfa7047.jpg" alt="Отзыв клиентки Анастасия, Авито"></button><figcaption><span class="sig">Анастасия</span><span>Авито</span></figcaption></figure><figure class="rev rshot"><button type="button" class="rimg" data-full="assets/5b894069ee.jpg" aria-label="Открыть отзыв Елена целиком"><img src="assets/5b894069ee.jpg" alt="Отзыв клиентки Елена, Авито"></button><figcaption><span class="sig">Елена</span><span>Авито</span></figcaption></figure><figure class="rev rshot"><button type="button" class="rimg" data-full="assets/211b4a6ca9.jpg" aria-label="Открыть отзыв Анна целиком"><img src="assets/211b4a6ca9.jpg" alt="Отзыв клиентки Анна, Авито"></button><figcaption><span class="sig">Анна</span><span>Авито</span></figcaption></figure><figure class="rev rshot"><button type="button" class="rimg" data-full="assets/a61d9e5824.jpg" aria-label="Открыть отзыв Луиза целиком"><img src="assets/a61d9e5824.jpg" alt="Отзыв клиентки Луиза, Авито"></button><figcaption><span class="sig">Луиза</span><span>Авито</span></figcaption></figure><figure class="rev rshot"><button type="button" class="rimg" data-full="assets/0e35e1b740.jpg" aria-label="Открыть отзыв Людмила целиком"><img src="assets/0e35e1b740.jpg" alt="Отзыв клиентки Людмила, Авито"></button><figcaption><span class="sig">Людмила</span><span>Авито</span></figcaption></figure><figure class="rev rshot"><button type="button" class="rimg" data-full="assets/b18dc4788e.jpg" aria-label="Открыть отзыв Ксения целиком"><img src="assets/b18dc4788e.jpg" alt="Отзыв клиентки Ксения, Авито"></button><figcaption><span class="sig">Ксения</span><span>Авито</span></figcaption></figure><figure class="rev rshot"><button type="button" class="rimg" data-full="assets/41df6ca481.jpg" aria-label="Открыть отзыв Валентина целиком"><img src="assets/41df6ca481.jpg" alt="Отзыв клиентки Валентина, Telegram"></button><figcaption><span class="sig">Валентина</span><span>Telegram</span></figcaption></figure><figure class="rev rshot"><button type="button" class="rimg" data-full="assets/352e75c3a7.jpg" aria-label="Открыть отзыв Марина целиком"><img src="assets/352e75c3a7.jpg" alt="Отзыв клиентки Марина, Telegram"></button><figcaption><span class="sig">Марина</span><span>Telegram</span></figcaption></figure></div>
+</section>
+
+<section class="gift" id="gift">
+  <div class="wrap">
+    <div class="svc-head rv"><div><div class="eyebrow">Подарок</div><h2 class="h2" style="margin-top:18px">Подарочный <span class="sig">сертификат</span></h2></div>
+      <p>Соберите сертификат прямо здесь: на&nbsp;сумму или&nbsp;на&nbsp;процедуру, с&nbsp;именем и&nbsp;вашим поздравлением. Я&nbsp;оформлю его и&nbsp;пришлю в&nbsp;электронном виде</p></div>
+    <ul class="gift-pros rv">
+      <li><b>01</b>Имя получателя и&nbsp;ваше личное поздравление</li>
+      <li><b>02</b>Дизайн под&nbsp;повод: день рождения, Новый год, юбилей или&nbsp;просто знак внимания</li>
+      <li><b>03</b>Могу отправить сертификат от&nbsp;вашего имени в&nbsp;нужный день и&nbsp;время</li>
+      <li><b>04</b>Сертификат действует 12&nbsp;месяцев и&nbsp;всегда под&nbsp;рукой в&nbsp;телефоне</li>
+    </ul>
+    <div class="gift-grid">
+      <div class="gift-prev rv">
+        <div class="gcw"><div class="gcard ny" id="gcard" aria-label="Предпросмотр подарочного сертификата">
+          <div class="gc-dec gc-fir l"><img src="assets/148d1a49dc.jpg" alt="" loading="lazy"></div><div class="gc-dec gc-fir d"><img src="assets/9f023d06c4.jpg" alt="" loading="lazy"></div>
+          <div class="gc-dec gc-gift l"><img src="assets/2c344f80a8.jpg" alt="" loading="lazy"></div><div class="gc-dec gc-gift d"><img src="assets/a7cecf7d91.jpg" alt="" loading="lazy"></div>
+          <div class="gc-dec gc-firb l"><img src="assets/e11bf6e0fb.jpg" alt="" loading="lazy"></div><div class="gc-dec gc-firb d"><img src="assets/6b8109f83d.jpg" alt="" loading="lazy"></div>
+          <div class="gc-nm">Лидия Сучкова</div>
+          <div class="gc-sb">Перманентный макияж · центр Ярославля</div>
+          <div class="gc-t1">Подарочный</div>
+          <div class="gc-t2">Сертификат</div>
+          <div class="gc-mid">
+            <div class="gc-ph"><img src="assets/ebd8bf225f.jpg" alt="" loading="lazy"></div>
+            <div><div class="gc-for" id="gc-for">на&nbsp;услуги перманентного макияжа</div><div class="gc-hr"></div><div class="gc-on" id="gc-on">на&nbsp;сумму</div><div class="gc-pill" id="gc-pill">6&nbsp;000&nbsp;₽</div></div>
+          </div>
+          <div class="gc-to" id="gc-to">Дорогая мамочка,</div>
+          <div class="gc-oc" id="gc-oc">поздравляю с&nbsp;Новым годом!</div>
+          <div class="gc-ws" id="gc-ws"></div>
+          <div class="gc-zn" id="gc-zn"><span data-z="brows"><img src="assets/61ba84bf60.jpg" alt="" loading="lazy">Брови</span><span data-z="lips"><img src="assets/cd8802c789.jpg" alt="" loading="lazy">Губы</span><span data-z="eyes"><img src="assets/90d24b92b0.jpg" alt="" loading="lazy">Межресничка</span></div>
+          <div class="gc-ft"><span>Ярославль, ул.&nbsp;Советская,&nbsp;45</span><span>+7&nbsp;(993)&nbsp;769-32-33</span><span>thepm.ru</span></div>
+          <div class="gc-vl">Сертификат действует 12&nbsp;месяцев</div>
+        </div></div>
+        <small>Так будет выглядеть ваш сертификат. Итоговый вариант я&nbsp;пришлю перед отправкой</small>
+      </div>
+      <form class="gift-form rv" id="gf" novalidate>
+        <fieldset><legend><i>01</i>Сертификат</legend>
+          <div class="chips"><label class="chip"><input type="radio" name="kind" value="sum" checked><span>На&nbsp;сумму</span></label><label class="chip"><input type="radio" name="kind" value="svc"><span>На&nbsp;процедуру</span></label></div>
+          <div class="chips" id="gf-amounts"><label class="chip"><input type="radio" name="amount" value="3000"><span>3&nbsp;000&nbsp;₽</span></label><label class="chip"><input type="radio" name="amount" value="5000"><span>5&nbsp;000&nbsp;₽</span></label><label class="chip"><input type="radio" name="amount" value="6000" checked><span>6&nbsp;000&nbsp;₽</span></label><label class="chip"><input type="radio" name="amount" value="10000"><span>10&nbsp;000&nbsp;₽</span></label><label class="chip"><input type="radio" name="amount" value="own"><span>Своя сумма</span></label></div>
+          <label class="fld" id="gf-own" hidden><span>Сумма, ₽</span><input class="ym-disable-keys" name="own" type="number" inputmode="numeric" min="1000" step="500" placeholder="Например, 8000"></label>
+          <div class="chips" id="gf-svcs" hidden><label class="chip"><input type="radio" name="svc" value="powder" checked><span>Пудровое напыление бровей</span></label><label class="chip"><input type="radio" name="svc" value="hair"><span>Аппаратные волоски</span></label><label class="chip"><input type="radio" name="svc" value="lips"><span>Перманентный макияж губ</span></label><label class="chip"><input type="radio" name="svc" value="eyes"><span>Межресничка</span></label></div>
+        </fieldset>
+        <fieldset><legend><i>02</i>Повод</legend><div class="chips"><label class="chip"><input type="radio" name="occ" value="ny" checked><span>Новый год</span></label><label class="chip"><input type="radio" name="occ" value="bd"><span>День рождения</span></label><label class="chip"><input type="radio" name="occ" value="m8"><span>8&nbsp;Марта</span></label><label class="chip"><input type="radio" name="occ" value="any"><span>Просто так</span></label></div></fieldset>
+        <fieldset><legend><i>03</i>Оформление</legend><div class="chips"><label class="chip"><input type="radio" name="style" value="light" checked><span><i class="sw" style="background:#fbf3f1"></i>Светлый</span></label><label class="chip"><input type="radio" name="style" value="dark"><span><i class="sw" style="background:#3a2620"></i>Тёмный</span></label></div></fieldset>
+        <fieldset><legend><i>04</i>Текст на&nbsp;сертификате</legend>
+          <label class="fld"><span>Обращение</span><input class="ym-disable-keys" name="to" maxlength="40" placeholder="Дорогая мамочка"></label>
+          <label class="fld"><span>Поздравление</span><textarea class="ym-disable-keys" name="wish" maxlength="180" rows="3" placeholder="Можно оставить пустым: я подберу тёплые слова под повод"></textarea><em>До&nbsp;180 знаков</em></label>
+        </fieldset>
+        <fieldset><legend><i>05</i>Ваши контакты</legend>
+          <div class="two">
+            <label class="fld"><span>Ваше имя</span><input class="ym-disable-keys" name="name" autocomplete="given-name" required></label>
+            <label class="fld"><span>Телефон</span><input class="ym-disable-keys" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
+          </div>
+          <label class="fld"><span>Когда отправить сертификат</span><input class="ym-disable-keys" name="when" maxlength="60" placeholder="Например, 31 декабря утром"><em>Если оставить пустым, пришлю сразу после оплаты</em></label>
+          <label class="chk"><input type="checkbox" name="agree" required><span>Я&nbsp;даю <a href="consent.html" target="_blank" rel="noopener">согласие на&nbsp;обработку персональных данных</a> и&nbsp;ознакомлена с <a href="policy.html" target="_blank" rel="noopener">политикой</a></span></label>
+          <input class="hp ym-disable-keys" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        </fieldset>
+        <button class="btn" type="submit">Заказать сертификат</button>
+        <p class="note">Я&nbsp;свяжусь с&nbsp;вами, чтобы согласовать оплату, и&nbsp;пришлю готовый сертификат</p>
+        <p class="fmsg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="gift-ex rv"><h3>Примеры сертификатов</h3><p>Нажмите, чтобы рассмотреть</p>
+      <div class="certs gexs">
+        <button class="cert" type="button" data-full="assets/dd2ed96ac7.jpg"><img src="assets/dd2ed96ac7.jpg" alt="Пример подарочного сертификата на&nbsp;перманентный макияж губ ко&nbsp;дню рождения" loading="lazy"><span>На&nbsp;процедуру</span></button>
+        <button class="cert" type="button" data-full="assets/7fa9348be4.jpg"><img src="assets/7fa9348be4.jpg" alt="Пример новогоднего подарочного сертификата на&nbsp;6&nbsp;000&nbsp;₽" loading="lazy"><span>Новогодний</span></button>
+        <button class="cert" type="button" data-full="assets/0205e97952.jpg"><img src="assets/0205e97952.jpg" alt="Пример тёмного новогоднего подарочного сертификата на&nbsp;10&nbsp;000&nbsp;₽" loading="lazy"><span>Тёмный</span></button>
+        <button class="cert" type="button" data-full="assets/d4052abe37.jpg"><img src="assets/d4052abe37.jpg" alt="Пример подарочного сертификата для бабушки на&nbsp;10&nbsp;000&nbsp;₽" loading="lazy"><span>На&nbsp;сумму</span></button>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="faq" id="faq">
@@ -1123,5 +1274,47 @@ document.addEventListener('mouseleave',function(){d.classList.remove('on');r.cla
 document.addEventListener('mousedown',function(){r.classList.add('down')});document.addEventListener('mouseup',function(){r.classList.remove('down')});
 (function loop(){rx+=(x-rx)*.18;ry+=(y-ry)*.18;r.style.transform='translate('+rx+'px,'+ry+'px)';requestAnimationFrame(loop)})()})();
 </script>
+
+<script>(function(){var f=document.getElementById('gf');if(!f)return;
+  var q=function(s){return document.querySelector(s)},card=q('#gcard'),msg=f.querySelector('.fmsg'),busy=false;
+  var nb=function(s){return s.replace(/(^|[\s ])([а-яёА-ЯЁ0-9]{1,3}) /g,'$1$2 ').replace(/(^|[\s ])([а-яёА-ЯЁ0-9]{1,3}) /g,'$1$2 ')};
+  var SVC={powder:['Пудровое напыление бровей','brows'],hair:['Аппаратные волоски','brows'],lips:['Перманентный макияж губ','lips'],eyes:['Межресничка','eyes']};
+  var OCC={ny:['поздравляю с Новым годом!','Желаю здоровья, счастья и вдохновения! Пусть новый год принесёт как можно больше радостных моментов!'],
+    bd:['с днём рождения!','Пусть каждый день приносит радость, вдохновение и приятные моменты!'],
+    m8:['поздравляю с 8 Марта!','Пусть весна приносит радость, а этот подарок подчеркнёт твою красоту!'],
+    any:['это подарок для тебя!','Пусть эта процедура подчеркнёт твою красоту и подарит радость!']};
+  var OCCN={ny:'Новый год',bd:'День рождения',m8:'8 Марта',any:'Просто так'};
+  var money=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'};
+  function st(){var d=new FormData(f),o={kind:d.get('kind'),amount:d.get('amount'),own:(d.get('own')||'').replace(/\D/g,''),svc:d.get('svc'),occ:d.get('occ'),style:d.get('style'),to:(d.get('to')||'').trim(),wish:(d.get('wish')||'').trim()};
+    o.sum=o.amount==='own'?(o.own?+o.own:0):+o.amount;return o}
+  function draw(){var o=st(),sum=o.kind==='sum';
+    q('#gf-amounts').hidden=!sum;q('#gf-own').hidden=!(sum&&o.amount==='own');q('#gf-svcs').hidden=sum;
+    card.classList.toggle('dark',o.style==='dark');card.classList.toggle('ny',o.occ==='ny');
+    var pill=q('#gc-pill');pill.classList.toggle('svc',!sum);
+    q('#gc-for').textContent=nb(sum?'на услуги перманентного макияжа':'на процедуру');
+    q('#gc-on').textContent=sum?'на сумму':'подарок';
+    pill.textContent=sum?(o.sum?money(o.sum):'— ₽'):nb(SVC[o.svc][0]);
+    q('#gc-to').textContent=(o.to||'Дорогая мамочка').replace(/[,!.\s]+$/,'')+',';
+    q('#gc-oc').textContent=nb(OCC[o.occ][0]);
+    q('#gc-ws').textContent=nb(o.wish||OCC[o.occ][1]);
+    var z=sum?'':SVC[o.svc][1];[].forEach.call(document.querySelectorAll('#gc-zn span'),function(s){s.classList.toggle('off',!!z&&s.dataset.z!==z)})}
+  f.addEventListener('input',draw);f.addEventListener('change',draw);draw();
+  f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
+    var o=st(),n=f.name.value.trim(),p=f.phone.value.replace(/\D/g,'');
+    if(o.kind==='sum'&&o.sum<1000){msg.textContent='Укажите сумму сертификата';f.own.focus();return}
+    if(!n){msg.textContent='Укажите ваше имя';f.name.focus();return}
+    if(p.length<10){msg.textContent='Укажите телефон полностью';f.phone.focus();return}
+    if(!f.agree.checked){msg.textContent='Отметьте согласие на обработку данных';return}
+    if(/github\.io$/.test(location.hostname)||location.protocol==='file:'){msg.textContent='Это превью сайта: заказ пока не отправляется. Напишите, пожалуйста, в Telegram или ВКонтакте';return}
+    var g=['Сертификат: '+(o.kind==='sum'?'на сумму '+money(o.sum):'на процедуру «'+SVC[o.svc][0]+'»'),'Повод: '+OCCN[o.occ],'Оформление: '+(o.style==='dark'?'тёмное':'светлое'),
+      'Обращение: '+(o.to||'не указано'),'Поздравление: '+(o.wish||'на выбор мастера'),'Когда отправить: '+(f.when.value.trim()||'сразу после оплаты')].join('\n');
+    var d=new FormData();d.append('name',n);d.append('phone',f.phone.value);d.append('agree','1');d.append('website',f.website.value);d.append('gift',g);
+    var c=q('#cid');if(c&&c.value)d.append('cid',c.value);
+    busy=true;msg.textContent='Отправляю…';
+    fetch('send.php',{method:'POST',body:d}).then(function(r){return r.json()}).then(function(r){
+      if(r&&r.ok){msg.textContent='Спасибо! Заявка на сертификат отправлена, я свяжусь с вами в течение 2 часов';try{window.ym&&ym(114596595,'reachGoal','gift')}catch(x){}}
+      else msg.textContent=(r&&r.msg)||'Не получилось отправить. Напишите, пожалуйста, в Telegram: +7 993 769-32-33'
+    }).catch(function(){msg.textContent='Не получилось отправить. Напишите, пожалуйста, в Telegram: +7 993 769-32-33'}).then(function(){busy=false})});
+})();</script>
 </body>
 </html>
