@@ -34,7 +34,11 @@
 
 /* подарочный сертификат (02.12) */
 .gift{background:var(--porcelain)}
-.gift .svc-head p{max-width:40ch}
+.gift{padding-top:clamp(44px,5vw,80px)}
+.gift .svc-head{align-items:start;margin-bottom:clamp(24px,3vw,44px)}
+.gift .svc-head p.gift-lead{max-width:none;font-size:17px;line-height:1.65;margin-top:var(--gl-top,40px)}
+@media (min-width:1180px){.gift-lead span{display:block;white-space:nowrap}}
+@media (max-width:1000px){.gift .svc-head p.gift-lead{margin-top:0}}
 .gift-pros{list-style:none;margin:0 0 clamp(36px,5vw,64px);padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;border-top:1px solid var(--powder-2);padding-top:26px}
 .gift-pros li{font-size:14.5px;line-height:1.5;color:var(--ink)}
 .gift-pros b{display:block;font-family:var(--display);font-weight:400;font-size:13px;color:var(--marsala);letter-spacing:.1em;margin-bottom:6px}
@@ -988,7 +992,7 @@ if(t){var b=document.getElementById('gbar');document.getElementById('gbar-t').te
 <section class="gift" id="gift">
   <div class="wrap">
     <div class="svc-head rv"><div><div class="eyebrow">Подарок</div><h2 class="h2" style="margin-top:18px">Подарочный <span class="sig">сертификат</span></h2></div>
-      <p>Соберите сертификат прямо здесь: на&nbsp;сумму или&nbsp;на&nbsp;процедуру, с&nbsp;именем и&nbsp;вашим поздравлением. Я&nbsp;оформлю его и&nbsp;пришлю в&nbsp;электронном виде</p></div>
+      <p class="gift-lead"><span>Соберите сертификат прямо здесь: на&nbsp;сумму или&nbsp;на&nbsp;процедуру,</span> <span>с&nbsp;именем и&nbsp;вашим поздравлением.</span> <span>Я&nbsp;оформлю его и&nbsp;пришлю в&nbsp;электронном виде</span></p></div>
     <ul class="gift-pros rv">
       <li><b>01</b>Имя получателя и&nbsp;ваше личное поздравление</li>
       <li><b>02</b>Дизайн под&nbsp;повод: день рождения, Новый год, юбилей или&nbsp;просто знак внимания</li>
