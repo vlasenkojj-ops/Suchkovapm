@@ -73,6 +73,17 @@
 .gc-zn span{display:flex;flex-direction:column;align-items:center;gap:1cqw;font-size:1.8cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);transition:opacity .3s}
 .gc-zn img{width:14.5cqw;aspect-ratio:1;border-radius:50%;object-fit:cover;border:1px solid var(--ln)}
 .gc-zn span.off{opacity:.3}
+.gc-sv,.gc-gp{display:none}
+.gcard.svc .gc-mid{grid-template-columns:1fr 1fr;gap:3cqw;width:78cqw;margin-top:3.4cqw}
+.gcard.svc .gc-ph,.gc-sv{aspect-ratio:3/3.7;border-radius:999px 999px 0 0;overflow:hidden;border:1px solid var(--ln)}
+.gcard.svc .gc-txt,.gcard.svc .gc-zn{display:none}
+.gcard.svc .gc-sv,.gcard.svc .gc-gp{display:block}
+.gc-sv img{width:100%;height:100%;object-fit:cover}
+.gc-sv img.eye{transform:scale(1.42);transform-origin:55% 100%}
+.gc-gp{margin-top:auto;background:var(--marsala);color:#fff;border-radius:99cqw;padding:1.6cqw 7cqw 2cqw;line-height:1.2}
+.gcard.dark .gc-gp{background:#7a2638}
+.gc-gp small{display:block;font-size:1.7cqw;letter-spacing:.4em;text-transform:uppercase;opacity:.8}
+.gc-gp b{display:block;font-family:var(--display);font-weight:400;font-size:3.6cqw;letter-spacing:.08em;text-transform:uppercase;margin-top:.4cqw}
 .gc-vl{font-size:1.6cqw;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:1.4cqw;opacity:.8}
 .gc-ft{display:flex;justify-content:center;gap:3cqw;margin-top:2.6cqw;font-size:1.85cqw;color:var(--mut);white-space:nowrap}
 .gift-form{display:flex;flex-direction:column;gap:30px}
@@ -1008,11 +1019,13 @@ section:not(.hero){padding-block:clamp(44px,6vw,96px)}
           <div class="gc-t2">Сертификат</div>
           <div class="gc-mid">
             <div class="gc-ph"><img src="assets/ebd8bf225f.jpg" alt="" loading="lazy"></div>
-            <div><div class="gc-for" id="gc-for">на&nbsp;услуги перманентного макияжа</div><div class="gc-hr"></div><div class="gc-on" id="gc-on">на&nbsp;сумму</div><div class="gc-pill" id="gc-pill">6&nbsp;000&nbsp;₽</div></div>
+            <div class="gc-sv"><img id="gc-svimg" src="assets/0a81f86619.jpg" alt="" loading="lazy"></div>
+            <div class="gc-txt"><div class="gc-for" id="gc-for">на&nbsp;услуги перманентного макияжа</div><div class="gc-hr"></div><div class="gc-on" id="gc-on">на&nbsp;сумму</div><div class="gc-pill" id="gc-pill">6&nbsp;000&nbsp;₽</div></div>
           </div>
           <div class="gc-to" id="gc-to">Дорогая мамочка,</div>
           <div class="gc-oc" id="gc-oc">поздравляю с&nbsp;Новым годом!</div>
           <div class="gc-ws" id="gc-ws"></div>
+          <div class="gc-gp"><small>подарок</small><b id="gc-gpt">Перманентный макияж губ</b></div>
           <div class="gc-zn" id="gc-zn"><span data-z="brows"><img src="assets/61ba84bf60.jpg" alt="" loading="lazy">Брови</span><span data-z="lips"><img src="assets/cd8802c789.jpg" alt="" loading="lazy">Губы</span><span data-z="eyes"><img src="assets/90d24b92b0.jpg" alt="" loading="lazy">Межресничка</span></div>
           <div class="gc-ft"><span>Ярославль, ул.&nbsp;Советская,&nbsp;45</span><span>+7&nbsp;(993)&nbsp;769-32-33</span><span>thepm.ru</span></div>
           <div class="gc-vl">Сертификат действует 12&nbsp;месяцев</div>
@@ -1278,7 +1291,7 @@ document.addEventListener('mousedown',function(){r.classList.add('down')});docum
 <script>(function(){var f=document.getElementById('gf');if(!f)return;
   var q=function(s){return document.querySelector(s)},card=q('#gcard'),msg=f.querySelector('.fmsg'),busy=false;
   var nb=function(s){return s.replace(/(^|[\s ])([а-яёА-ЯЁ0-9]{1,3}) /g,'$1$2 ').replace(/(^|[\s ])([а-яёА-ЯЁ0-9]{1,3}) /g,'$1$2 ')};
-  var SVC={powder:['Пудровое напыление бровей','brows'],hair:['Аппаратные волоски','brows'],lips:['Перманентный макияж губ','lips'],eyes:['Межресничка','eyes']};
+  var SVC={powder:['Пудровое напыление бровей','brows','assets/bb3348b1c5.jpg'],hair:['Аппаратные волоски','brows','assets/0093dbc0a3.jpg'],lips:['Перманентный макияж губ','lips','assets/0a81f86619.jpg'],eyes:['Межресничка','eyes','assets/d10a0a7f24.jpg']};
   var OCC={ny:['поздравляю с Новым годом!','Желаю здоровья, счастья и вдохновения! Пусть новый год принесёт как можно больше радостных моментов!'],
     bd:['с днём рождения!','Пусть каждый день приносит радость, вдохновение и приятные моменты!'],
     m8:['поздравляю с 8 Марта!','Пусть весна приносит радость, а этот подарок подчеркнёт твою красоту!'],
@@ -1289,7 +1302,8 @@ document.addEventListener('mousedown',function(){r.classList.add('down')});docum
     o.sum=o.amount==='own'?(o.own?+o.own:0):+o.amount;return o}
   function draw(){var o=st(),sum=o.kind==='sum';
     q('#gf-amounts').hidden=!sum;q('#gf-own').hidden=!(sum&&o.amount==='own');q('#gf-svcs').hidden=sum;
-    card.classList.toggle('dark',o.style==='dark');card.classList.toggle('ny',o.occ==='ny');
+    card.classList.toggle('dark',o.style==='dark');card.classList.toggle('svc',!sum);
+    if(!sum){var si=q('#gc-svimg');if(si.getAttribute('src')!==SVC[o.svc][2])si.src=SVC[o.svc][2];si.classList.toggle('eye',o.svc==='eyes');q('#gc-gpt').textContent=nb(SVC[o.svc][0])}card.classList.toggle('ny',o.occ==='ny');
     var pill=q('#gc-pill');pill.classList.toggle('svc',!sum);
     q('#gc-for').textContent=nb(sum?'на услуги перманентного макияжа':'на процедуру');
     q('#gc-on').textContent=sum?'на сумму':'подарок';
