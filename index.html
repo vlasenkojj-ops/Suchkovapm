@@ -73,6 +73,24 @@
 .gc-zn span{display:flex;flex-direction:column;align-items:center;gap:1cqw;font-size:1.8cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);transition:opacity .3s}
 .gc-zn img{width:14.5cqw;aspect-ratio:1;border-radius:50%;object-fit:cover;border:1px solid var(--ln)}
 .gc-zn span.off{opacity:.3}
+.gc-fir{width:15cqw!important}
+.gc-fir2{top:0;left:0;width:15cqw;transform:scaleX(-1)}
+.gc-fir,.gc-fir2{-webkit-mask:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 14%)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(#000 78%,transparent),linear-gradient(90deg,transparent,#000 14%)!important;mask-composite:intersect!important}
+.gc-firb{width:17cqw!important}
+.gc-gift{width:23cqw!important}
+.gc-ball{top:0;width:6.5cqw;transform-origin:50% 0;animation:gcsw 4s ease-in-out infinite alternate}
+.gc-ball svg{width:100%;display:block}
+.gc-ball.b1{left:15cqw;width:6cqw;top:-1cqw}
+.gc-ball.b2{right:15.5cqw;width:7cqw;top:-2.4cqw;animation-delay:-1.5s}
+.gc-ball.b3{right:3cqw;top:auto;bottom:24cqw;width:5.5cqw;animation-delay:-2.6s}
+@keyframes gcsw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.gc-snow{inset:0;--sn:rgba(201,169,106,.75);background-image:radial-gradient(circle,var(--sn) 0 1.1px,transparent 1.6px),radial-gradient(circle,var(--sn) 0 .8px,transparent 1.3px),radial-gradient(circle,rgba(201,169,106,.35) 0 2.4px,transparent 3.4px);background-size:73px 79px,47px 53px,131px 149px;background-position:0 0,23px 17px,61px 40px;animation:gcsn 18s linear infinite}
+.gcard.dark .gc-snow{--sn:rgba(255,255,255,.8)}
+@keyframes gcsn{to{background-position:20px 790px,43px 547px,81px 1530px}}
+.gc-rib{left:-2cqw;width:104%;height:13cqw;top:60cqw;z-index:2!important}
+.gcard.svc .gc-rib{top:72cqw}
+@media (prefers-reduced-motion:reduce){.gc-ball,.gc-snow{animation:none}}
+
 .gc-sv,.gc-gp{display:none}
 .gcard.svc .gc-mid{grid-template-columns:1fr 1fr;gap:3cqw;width:78cqw;margin-top:3.4cqw}
 .gcard.svc .gc-ph,.gc-sv{aspect-ratio:3/3.7;border-radius:999px 999px 0 0;overflow:hidden;border:1px solid var(--ln)}
@@ -1013,6 +1031,10 @@ section:not(.hero){padding-block:clamp(44px,6vw,96px)}
           <div class="gc-dec gc-fir l"><img src="assets/148d1a49dc.jpg" alt="" loading="lazy"></div><div class="gc-dec gc-fir d"><img src="assets/9f023d06c4.jpg" alt="" loading="lazy"></div>
           <div class="gc-dec gc-gift l"><img src="assets/2c344f80a8.jpg" alt="" loading="lazy"></div><div class="gc-dec gc-gift d"><img src="assets/a7cecf7d91.jpg" alt="" loading="lazy"></div>
           <div class="gc-dec gc-firb l"><img src="assets/e11bf6e0fb.jpg" alt="" loading="lazy"></div><div class="gc-dec gc-firb d"><img src="assets/6b8109f83d.jpg" alt="" loading="lazy"></div>
+          <div class="gc-dec gc-fir2 l"><img src="assets/148d1a49dc.jpg" alt="" loading="lazy"></div><div class="gc-dec gc-fir2 d"><img src="assets/9f023d06c4.jpg" alt="" loading="lazy"></div>
+          <div class="gc-dec gc-ball b1"><svg viewBox="0 0 40 80"><defs><radialGradient id="gbR" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d9798a"/><stop offset=".35" stop-color="#9b2f45"/><stop offset="1" stop-color="#3f0c18"/></radialGradient><linearGradient id="gbG" x1="0" x2="1"><stop offset="0" stop-color="#8a6a3a"/><stop offset=".5" stop-color="#f1d79c"/><stop offset="1" stop-color="#8a6a3a"/></linearGradient></defs><line x1="20" y1="0" x2="20" y2="44" stroke="#c9a96a" stroke-width=".8"/><rect x="16" y="42" width="8" height="5" rx="1" fill="url(#gbG)"/><circle cx="20" cy="62" r="16" fill="url(#gbR)"/><ellipse cx="14" cy="55" rx="4" ry="2.4" fill="#fff" opacity=".45" transform="rotate(-30 14 55)"/></svg></div><div class="gc-dec gc-ball b2"><svg viewBox="0 0 40 80"><defs><radialGradient id="gbR2" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d9798a"/><stop offset=".35" stop-color="#9b2f45"/><stop offset="1" stop-color="#3f0c18"/></radialGradient><linearGradient id="gbG2" x1="0" x2="1"><stop offset="0" stop-color="#8a6a3a"/><stop offset=".5" stop-color="#f1d79c"/><stop offset="1" stop-color="#8a6a3a"/></linearGradient></defs><line x1="20" y1="0" x2="20" y2="44" stroke="#c9a96a" stroke-width=".8"/><rect x="16" y="42" width="8" height="5" rx="1" fill="url(#gbG2)"/><circle cx="20" cy="62" r="16" fill="url(#gbR2)"/><ellipse cx="14" cy="55" rx="4" ry="2.4" fill="#fff" opacity=".45" transform="rotate(-30 14 55)"/></svg></div><div class="gc-dec gc-ball b3"><svg viewBox="0 0 40 80"><defs><radialGradient id="gbR3" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#d9798a"/><stop offset=".35" stop-color="#9b2f45"/><stop offset="1" stop-color="#3f0c18"/></radialGradient><linearGradient id="gbG3" x1="0" x2="1"><stop offset="0" stop-color="#8a6a3a"/><stop offset=".5" stop-color="#f1d79c"/><stop offset="1" stop-color="#8a6a3a"/></linearGradient></defs><line x1="20" y1="0" x2="20" y2="44" stroke="#c9a96a" stroke-width=".8"/><rect x="16" y="42" width="8" height="5" rx="1" fill="url(#gbG3)"/><circle cx="20" cy="62" r="16" fill="url(#gbR3)"/><ellipse cx="14" cy="55" rx="4" ry="2.4" fill="#fff" opacity=".45" transform="rotate(-30 14 55)"/></svg></div>
+          <div class="gc-dec gc-snow"></div>
+          <svg class="gc-dec gc-rib" viewBox="0 0 300 80" preserveAspectRatio="none"><defs><linearGradient id="grib" x1="0" x2="1"><stop offset="0" stop-color="#5e1c2b" stop-opacity="0"/><stop offset=".25" stop-color="#7a2638"/><stop offset=".7" stop-color="#b04459"/><stop offset="1" stop-color="#7a2638" stop-opacity="0"/></linearGradient></defs><path d="M0 70 C70 20 120 85 180 45 S270 10 300 22 L300 28 C270 18 240 48 180 52 S70 32 0 76Z" fill="url(#grib)"/></svg>
           <div class="gc-nm">Лидия Сучкова</div>
           <div class="gc-sb">Перманентный макияж · центр Ярославля</div>
           <div class="gc-t1">Подарочный</div>
