@@ -1291,7 +1291,9 @@ document.addEventListener('mousedown',function(){r.classList.add('down')});docum
 <script>(function(){var f=document.getElementById('gf');if(!f)return;
   var q=function(s){return document.querySelector(s)},card=q('#gcard'),msg=f.querySelector('.fmsg'),busy=false;
   var nb=function(s){return s.replace(/(^|[\s ])([а-яёА-ЯЁ0-9]{1,3}) /g,'$1$2 ').replace(/(^|[\s ])([а-яёА-ЯЁ0-9]{1,3}) /g,'$1$2 ')};
-  var SVC={powder:['Пудровое напыление бровей','brows','assets/bb3348b1c5.jpg'],hair:['Аппаратные волоски','brows','assets/0093dbc0a3.jpg'],lips:['Перманентный макияж губ','lips','assets/0a81f86619.jpg'],eyes:['Межресничка','eyes','assets/d10a0a7f24.jpg']};
+  var SVC={powder:['Пудровое напыление бровей','brows'],hair:['Аппаратные волоски','brows'],lips:['Перманентный макияж губ','lips'],eyes:['Межресничка','eyes']};
+  // фото процедуры берём из карточки этой услуги в разделе «Цены»
+  var simg=function(k){var b=document.querySelector('[data-p="'+k+'-1"]'),c=b&&b.closest('.card'),i=c&&c.querySelector('.ph img');return i?i.getAttribute('src'):''};
   var OCC={ny:['поздравляю с Новым годом!','Желаю здоровья, счастья и вдохновения! Пусть новый год принесёт как можно больше радостных моментов!'],
     bd:['с днём рождения!','Пусть каждый день приносит радость, вдохновение и приятные моменты!'],
     m8:['поздравляю с 8 Марта!','Пусть весна приносит радость, а этот подарок подчеркнёт твою красоту!'],
@@ -1303,7 +1305,7 @@ document.addEventListener('mousedown',function(){r.classList.add('down')});docum
   function draw(){var o=st(),sum=o.kind==='sum';
     q('#gf-amounts').hidden=!sum;q('#gf-own').hidden=!(sum&&o.amount==='own');q('#gf-svcs').hidden=sum;
     card.classList.toggle('dark',o.style==='dark');card.classList.toggle('svc',!sum);
-    if(!sum){var si=q('#gc-svimg');if(si.getAttribute('src')!==SVC[o.svc][2])si.src=SVC[o.svc][2];si.classList.toggle('eye',o.svc==='eyes');q('#gc-gpt').textContent=nb(SVC[o.svc][0])}card.classList.toggle('ny',o.occ==='ny');
+    if(!sum){var si=q('#gc-svimg');var sv=simg(o.svc);if(sv&&si.getAttribute('src')!==sv)si.src=sv;si.classList.toggle('eye',o.svc==='eyes');q('#gc-gpt').textContent=nb(SVC[o.svc][0])}card.classList.toggle('ny',o.occ==='ny');
     var pill=q('#gc-pill');pill.classList.toggle('svc',!sum);
     q('#gc-for').textContent=nb(sum?'на услуги перманентного макияжа':'на процедуру');
     q('#gc-on').textContent=sum?'на сумму':'подарок';
