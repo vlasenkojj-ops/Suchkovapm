@@ -147,6 +147,19 @@
 .gb header{top:calc(40px + env(safe-area-inset-top,0px))}
 @media (max-width:560px){.gbar{font-size:10.5px;letter-spacing:.1em;gap:8px;height:36px}.gb header{top:calc(36px + env(safe-area-inset-top,0px))}}
 @media (max-width:380px){.gbar em{display:none}}
+
+/* редактор сертификата для мастера: thepm.ru/?gc=… (ссылка приходит в заявке) */
+.ge-only{display:none!important}
+html.ge .ge-only{display:flex!important}
+html.ge fieldset.ge-only{display:flex!important}
+html.ge .note.ge-only{display:block!important}
+html.ge .gc-only{display:none!important}
+html.ge body>*:not(main):not(script):not(.sheet){display:none!important}
+html.ge main>*:not(#gift){display:none!important}
+html.ge #gift .svc-head,html.ge .gift-pros,html.ge .gift-ex{display:none!important}
+html.ge #gift{padding-top:28px}
+html.ge #gift .wrap::before{content:"Сертификат по заявке с сайта";display:block;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--stone);margin-bottom:24px}
+html.ge .rv{opacity:1!important;transform:none!important}
 </style>
 <style>
 /* Layout: модная контрастная подача — огромные заголовки капсом, арки (как зеркала в студии), пудровые плашки, рукописные подписи марсалой. Один светлый мир, тёмной темы нет намеренно. */
@@ -1026,9 +1039,9 @@ if(t){var b=document.getElementById('gbar');document.getElementById('gbar-t').te
           <div class="gc-gp"><small>подарок</small><b id="gc-gpt">Перманентный макияж губ</b></div>
           <div class="gc-zn" id="gc-zn"><span data-z="brows"><img src="assets/61ba84bf60.jpg" alt="" loading="lazy">Брови</span><span data-z="lips"><img src="assets/cd8802c789.jpg" alt="" loading="lazy">Губы</span><span data-z="eyes"><img src="assets/90d24b92b0.jpg" alt="" loading="lazy">Межресничка</span></div>
           <div class="gc-ft"><span>Ярославль, ул.&nbsp;Советская,&nbsp;45</span><span>+7&nbsp;(993)&nbsp;769-32-33</span><span>thepm.ru</span></div>
-          <div class="gc-vl">Сертификат действует 12&nbsp;месяцев</div>
+          <div class="gc-vl" id="gc-vl">Сертификат действует 12&nbsp;месяцев</div>
         </div></div>
-        <small>Так будет выглядеть ваш сертификат. Итоговый вариант я&nbsp;пришлю перед отправкой</small>
+        <small class="gc-only">Так будет выглядеть ваш сертификат. Итоговый вариант я&nbsp;пришлю перед отправкой</small>
       </div>
       <form class="gift-form rv" id="gf" novalidate>
         <fieldset><legend><i>01</i>Сертификат</legend>
@@ -1043,7 +1056,13 @@ if(t){var b=document.getElementById('gbar');document.getElementById('gbar-t').te
           <label class="fld"><span>Обращение</span><input class="ym-disable-keys" name="to" maxlength="40" placeholder="Дорогая мамочка"></label>
           <label class="fld"><span>Поздравление</span><textarea class="ym-disable-keys" name="wish" maxlength="180" rows="3" placeholder="Можно оставить пустым: я подберу тёплые слова под повод"></textarea><em>До&nbsp;180 знаков</em></label>
         </fieldset>
-        <fieldset><legend><i>05</i>Ваши контакты</legend>
+        <fieldset class="ge-only"><legend><i>05</i>Учёт</legend>
+          <div class="two">
+            <label class="fld"><span>Номер сертификата</span><input name="gn" maxlength="20" placeholder="261203-482"></label>
+            <label class="fld"><span>Действует до</span><input name="gd" maxlength="10" placeholder="03.12.2027"></label>
+          </div>
+        </fieldset>
+        <fieldset class="gc-only"><legend><i>05</i>Ваши контакты</legend>
           <div class="two">
             <label class="fld"><span>Ваше имя</span><input class="ym-disable-keys" name="name" autocomplete="given-name" required></label>
             <label class="fld"><span>Телефон</span><input class="ym-disable-keys" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7" required></label>
@@ -1052,8 +1071,10 @@ if(t){var b=document.getElementById('gbar');document.getElementById('gbar-t').te
           <label class="chk"><input type="checkbox" name="agree" required><span>Я&nbsp;даю <a href="consent.html" target="_blank" rel="noopener">согласие на&nbsp;обработку персональных данных</a> и&nbsp;ознакомлена с <a href="policy.html" target="_blank" rel="noopener">политикой</a></span></label>
           <input class="hp ym-disable-keys" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         </fieldset>
-        <button class="btn" type="submit">Заказать сертификат</button>
-        <p class="note">Я&nbsp;свяжусь с&nbsp;вами, чтобы согласовать оплату, и&nbsp;пришлю готовый сертификат</p>
+        <button class="btn gc-only" type="submit">Заказать сертификат</button>
+        <button class="btn ge-only" type="button" id="ge-dl">Скачать картинку</button>
+        <p class="note gc-only">Я&nbsp;свяжусь с&nbsp;вами, чтобы согласовать оплату, и&nbsp;пришлю готовый сертификат</p>
+        <p class="note ge-only">Проверьте текст и&nbsp;сохраните картинку, чтобы отправить её клиентке. Если картинка не&nbsp;сохраняется, сделайте скриншот сертификата</p>
         <p class="fmsg" role="status" aria-live="polite"></p>
       </form>
     </div>
@@ -1337,7 +1358,7 @@ document.addEventListener('mousedown',function(){r.classList.add('down')});docum
   var OCCN={ny:'Новый год',bd:'День рождения',m8:'8 Марта',any:'Просто так'};
   var money=function(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₽'};
   function st(){var d=new FormData(f),o={kind:d.get('kind'),amount:d.get('amount'),own:(d.get('own')||'').replace(/\D/g,''),svc:d.get('svc'),occ:d.get('occ'),style:d.get('style'),to:(d.get('to')||'').trim(),wish:(d.get('wish')||'').trim()};
-    o.sum=o.amount==='own'?(o.own?+o.own:0):+o.amount;return o}
+    o.sum=o.amount==='own'?(o.own?+o.own:0):+o.amount;o.gn=(d.get('gn')||'').trim();o.gd=(d.get('gd')||'').trim();return o}
   function draw(){var o=st(),sum=o.kind==='sum';
     q('#gf-amounts').hidden=!sum;q('#gf-own').hidden=!(sum&&o.amount==='own');q('#gf-svcs').hidden=sum;
     card.classList.toggle('dark',o.style==='dark');card.classList.toggle('svc',!sum);
@@ -1349,8 +1370,29 @@ document.addEventListener('mousedown',function(){r.classList.add('down')});docum
     q('#gc-to').textContent=(o.to||'Дорогая мамочка').replace(/[,!.\s]+$/,'')+',';
     q('#gc-oc').textContent=nb(OCC[o.occ][0]);
     q('#gc-ws').textContent=nb(o.wish||OCC[o.occ][1]);
+    q('#gc-vl').textContent=o.gn||o.gd?nb(('№ '+o.gn).trim()+(o.gd?' · действует до '+o.gd:'')).replace(/^№ · /,''):nb('Сертификат действует 12 месяцев');
     var z=sum?'':SVC[o.svc][1];[].forEach.call(document.querySelectorAll('#gc-zn span'),function(s){s.classList.toggle('off',!!z&&s.dataset.z!==z)})}
+  // упаковка сертификата в ссылку для мастера (без сервера: данные в адресе)
+  var enc=function(o){var j=JSON.stringify(o),b=btoa(unescape(encodeURIComponent(j)));return b.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+  var dec=function(t){t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return JSON.parse(decodeURIComponent(escape(atob(t))))};
+  var set=function(n,v){var e=f.elements[n];if(!e||v==null)return;if(e.length&&e[0]&&e[0].type==='radio'){[].forEach.call(e,function(r){r.checked=r.value===String(v)})}else e.value=v};
+  var two=function(x){return (x<10?'0':'')+x};
+  var gq=(location.search.match(/[?&]gc=([A-Za-z0-9_-]{4,2000})/)||[])[1];
+  if(gq){try{var g=dec(gq);document.documentElement.classList.add('ge');
+    ['kind','amount','own','svc','occ','style','to','wish','gn','gd'].forEach(function(k){set(k,g[k])});
+    var mr=document.createElement('meta');mr.name='robots';mr.content='noindex,nofollow';document.head.appendChild(mr);
+    setTimeout(function(){q('#gift').scrollIntoView()},50)}catch(x){gq=null}}
   f.addEventListener('input',draw);f.addEventListener('change',draw);draw();
+  var dl=q('#ge-dl');if(dl)dl.addEventListener('click',function(){var o=st();dl.disabled=true;msg.textContent='Готовлю картинку…';
+    var go=function(){var opt={pixelRatio:3,backgroundColor:o.style==='dark'?'#2a1c18':'#fbf4f2'};
+      return htmlToImage.toPng(card,opt).then(function(){return htmlToImage.toPng(card,opt)})};
+    var lib=window.htmlToImage?Promise.resolve():new Promise(function(ok,no){var sc=document.createElement('script');sc.src='js/html-to-image.js';sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
+    lib.then(go).then(function(u){return fetch(u).then(function(r){return r.blob()}).then(function(b){
+      var name='Сертификат'+(o.gn?' '+o.gn:'')+'.png',file=new File([b],name,{type:'image/png'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})&&/iPhone|iPad|Android/i.test(navigator.userAgent))return navigator.share({files:[file]}).catch(function(){});
+      var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000)})})
+    .then(function(){msg.textContent='Готово'},function(){msg.textContent='Не получилось сохранить картинку на этом устройстве. Сделайте, пожалуйста, скриншот сертификата'})
+    .then(function(){dl.disabled=false})});
   f.addEventListener('submit',function(e){e.preventDefault();if(busy)return;
     var o=st(),n=f.name.value.trim(),p=f.phone.value.replace(/\D/g,'');
     if(o.kind==='sum'&&o.sum<1000){msg.textContent='Укажите сумму сертификата';f.own.focus();return}
@@ -1358,9 +1400,11 @@ document.addEventListener('mousedown',function(){r.classList.add('down')});docum
     if(p.length<10){msg.textContent='Укажите телефон полностью';f.phone.focus();return}
     if(!f.agree.checked){msg.textContent='Отметьте согласие на обработку данных';return}
     if(/github\.io$/.test(location.hostname)||location.protocol==='file:'){msg.textContent='Это превью сайта: заказ пока не отправляется. Напишите, пожалуйста, в Telegram или ВКонтакте';return}
-    var g=['Сертификат: '+(o.kind==='sum'?'на сумму '+money(o.sum):'на процедуру «'+SVC[o.svc][0]+'»'),'Повод: '+OCCN[o.occ],'Оформление: '+(o.style==='dark'?'тёмное':'светлое'),
+    var now=new Date(),till=new Date(now);till.setFullYear(now.getFullYear()+1);
+    o.gn=String(now.getFullYear()).slice(2)+two(now.getMonth()+1)+two(now.getDate())+'-'+(100+Math.floor(Math.random()*900));o.gd=two(till.getDate())+'.'+two(till.getMonth()+1)+'.'+till.getFullYear();
+    var g=['Номер: '+o.gn+', действует до '+o.gd,'Сертификат: '+(o.kind==='sum'?'на сумму '+money(o.sum):'на процедуру «'+SVC[o.svc][0]+'»'),'Повод: '+OCCN[o.occ],'Оформление: '+(o.style==='dark'?'тёмное':'светлое'),
       'Обращение: '+(o.to||'не указано'),'Поздравление: '+(o.wish||'на выбор мастера'),'Когда отправить: '+(f.when.value.trim()||'сразу после оплаты')].join('\n');
-    var d=new FormData();d.append('name',n);d.append('phone',f.phone.value);d.append('agree','1');d.append('website',f.website.value);d.append('gift',g);
+    var d=new FormData();d.append('name',n);d.append('phone',f.phone.value);d.append('agree','1');d.append('website',f.website.value);d.append('gift',g);d.append('gc',enc({kind:o.kind,amount:o.amount,own:o.own,svc:o.svc,occ:o.occ,style:o.style,to:o.to,wish:o.wish,gn:o.gn,gd:o.gd}));
     var c=q('#cid');if(c&&c.value)d.append('cid',c.value);
     busy=true;msg.textContent='Отправляю…';
     fetch('send.php',{method:'POST',body:d}).then(function(r){return r.json()}).then(function(r){
