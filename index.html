@@ -1324,7 +1324,7 @@ document.querySelectorAll('.card').forEach(function(c){
   // защита форм от ботов (правки 15.12): метка времени с сервера (не быстрее 3 секунд), только номера РФ,
   // невидимая Yandex SmartCaptcha (yandex.cloud/ru/docs/smartcaptcha/concepts/invisible-captcha), если вписан ключ клиента
   var SC_KEY='';   // «Ключ клиента» SmartCaptcha; пусто = капча выключена
-  var MAX_URL='';  // ссылка на профиль Лидии в Max (https://max.ru/u/…); пусто = на сайте кнопки Max скрыты, на превью видны
+  var MAX_URL='https://max.ru/u/f9LHodD0cOKpvBsUbBx10QvFwWQBWBFUR1Ds74qpzBncMo-X5aleeligYbQ';  // ссылка на профиль Лидии в Max (https://max.ru/u/…); пусто = на сайте кнопки Max скрыты, на превью видны
   var PREV=/github\.io$/.test(location.hostname)||location.protocol==='file:';
   $$('[data-max]').forEach(function(a){if(MAX_URL)a.href=MAX_URL;else if(!PREV){a.remove();var t=$('[data-maxt]');if(t)t.innerHTML='ВКонтакте или&nbsp;Telegram'}else a.addEventListener('click',function(e){e.preventDefault()})});
   var AB=window.AB={prev:PREV,
