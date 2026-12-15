@@ -1,0 +1,35 @@
+# Узнать user_id Лидии в MAX (нужен, чтобы бот присылал ей заявки).
+# 1) Лидия открывает своего бота в MAX и нажимает «Начать» (или пишет ему любое сообщение).
+# 2) Юля запускает этот workflow: вкладка Actions → «MAX: узнать user_id» → Run workflow.
+# 3) В журнале запуска будет строка «user_id: …» — его кладём в секрет MAX_USER_ID.
+# Репозиторий публичный: журнал видят все, поэтому печатаем только номер, без имени. Пусть в этот момент боту пишет только Лидия.
+# Токен берётся из секрета MAX_TOKEN. Документация: dev.max.ru/docs-api/methods/GET/updates
+name: 'MAX: узнать user_id'
+
+on:
+  workflow_dispatch:
+
+jobs:
+  whoami:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Последние сообщения боту
+        env:
+          MAX_TOKEN: ${{ secrets.MAX_TOKEN }}
+        run: |
+          test -n "$MAX_TOKEN" || { echo "Секрет MAX_TOKEN не задан"; exit 1; }
+          for host in platform-api2.max.ru platform-api.max.ru; do
+            if curl -sS -m 40 -H "Authorization: $MAX_TOKEN" "https://$host/updates?limit=100&timeout=5" -o u.json; then break; fi
+          done
+          python3 - <<'PY'
+          import json
+          d = json.load(open('u.json'))
+          seen = set()
+          for u in d.get('updates', []):
+              who = (u.get('message') or {}).get('sender') or u.get('user') or {}
+              if who.get('user_id') and who['user_id'] not in seen:
+                  seen.add(who['user_id'])
+                  print('user_id: %s' % who['user_id'])  # имя не печатаем: журнал публичного репозитория видят все
+          if not seen:
+              print('Сообщений нет. Попросите Лидию нажать «Начать» у бота и запустите ещё раз. Ключи ответа:', list(d))
+          PY

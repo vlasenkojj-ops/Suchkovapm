@@ -41,6 +41,9 @@ jobs:
           SMS_PHONE: ${{ secrets.SMS_PHONE }}
           SMS_SIGN: ${{ secrets.SMS_SIGN }}
           ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+          SMARTCAPTCHA_SECRET: ${{ secrets.SMARTCAPTCHA_SECRET }}
+          MAX_TOKEN: ${{ secrets.MAX_TOKEN }}
+          MAX_USER_ID: ${{ secrets.MAX_USER_ID }}
 
       - name: Загрузить на хостинг
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
