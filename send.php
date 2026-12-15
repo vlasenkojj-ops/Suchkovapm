@@ -1,7 +1,7 @@
 <?php
 /**
  * Обработчик формы «Оставить заявку» для thepm.ru (хостинг reg.ru, PHP 8).
- * Заявка → письмо на почту мастера, сообщение во ВКонтакте (оба сервиса ООО «ВК», РФ) и в мессенджер MAX (ООО «МАХ», РФ).
+ * Заявка → письмо на почту мастера и сообщение во ВКонтакте (оба сервиса ООО «ВК», РФ).
  * Защита от ботов: поле-ловушка, метка времени (форму нельзя отправить быстрее 3 секунд),
  * только номера РФ, Yandex SmartCaptcha (если заданы ключи), не чаще одной заявки в 30 секунд с IP.
  * По SMS мастеру уходит ТОЛЬКО сигнал «Новая заявка» без имени и телефона клиента.
@@ -139,21 +139,7 @@ if (!empty($cfg['vk_token']) && !empty($cfg['vk_peer_id'])) {
     if (isset($j['response'])) $sent = true;
 }
 
-// 3. MAX: сообщение от бота мастера. Бот создаёт ИП на платформе MAX для партнёров (business.max.ru),
-//    Лидия один раз нажимает «Начать» в чате с ботом, её user_id вписываем в config.php.
-//    Документация: dev.max.ru/docs-api/methods/POST/messages (заголовок Authorization: токен, до 4000 символов)
-if (!empty($cfg['max_token']) && !empty($cfg['max_user_id']) && function_exists('curl_init')) {
-    foreach (['https://platform-api2.max.ru', 'https://platform-api.max.ru'] as $host) {
-        $ch = curl_init($host . '/messages?user_id=' . rawurlencode((string)$cfg['max_user_id']));
-        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10,
-            CURLOPT_HTTPHEADER => ['Authorization: ' . $cfg['max_token'], 'Content-Type: application/json'],
-            CURLOPT_POSTFIELDS => json_encode(['text' => mb_substr($text, 0, 4000)], JSON_UNESCAPED_UNICODE)]);
-        $r = curl_exec($ch); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
-        if ($code === 200) { $sent = true; break; }
-    }
-}
-
-// 4. SMS мастеру через SMS Aero: только сигнал, БЕЗ имени и телефона клиента
+// 3. SMS мастеру через SMS Aero: только сигнал, БЕЗ имени и телефона клиента
 //    документация: smsaero.ru/integration/documentation/api/ (GET /v2/sms/send, Basic Auth: email + API-ключ)
 if (!empty($cfg['sms_email']) && !empty($cfg['sms_api_key']) && !empty($cfg['sms_phone'])) {
     $q = http_build_query(['number' => preg_replace('/\D+/', '', $cfg['sms_phone']),

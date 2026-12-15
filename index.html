@@ -1364,7 +1364,7 @@ document.querySelectorAll('.card').forEach(function(c){
     if(p.length<10){m.textContent='Укажите телефон полностью';f.phone.focus();return}
     if(!AB.phone(f.phone.value)){m.textContent='Укажите российский номер: +7 и 10 цифр';f.phone.focus();return}
     if(!f.agree.checked){m.textContent='Отметьте согласие на обработку данных';return}
-    // имя и телефон уходят на lidasand@mail.ru, в сообщения сообщества ВК (ООО «ВК») и боту Max (ООО «МАХ»), все сервисы в РФ
+    // имя и телефон уходят на lidasand@mail.ru, в сообщения сообщества ВК (оба сервиса ООО «ВК», РФ)
     if(PREV){m.textContent=PREVIEW;return}
     busy=true;m.textContent='Отправляю…';
     AB.ready(f,function(){
